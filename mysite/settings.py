@@ -14,6 +14,9 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+import os
+os.environ['PGSERVICEFILE'] = str(BASE_DIR / 'mysite' /'.pg_service.conf')
+os.environ['PGPASSFILE']= str(BASE_DIR / 'mysite' / '.my_pgpass')
 
 
 # Quick-start development settings - unsuitable for production
@@ -31,6 +34,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'polls.apps.PollsConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -76,11 +80,10 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'OPTIONS':{
-            'service':'my_service',
-            'passfile':'my_pgpass',
-        }
-             
-    }
+        'service':'my_service',
+        'passfile':str(BASE_DIR / 'mysite' / '.my_pgpass'),  
+       },
+    },
 }
 
 
@@ -108,7 +111,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Karachi'
 
 USE_I18N = True
 
