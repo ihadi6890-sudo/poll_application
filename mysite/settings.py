@@ -14,9 +14,7 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-import os
-os.environ['PGSERVICEFILE'] = str(BASE_DIR / 'mysite' /'.pg_service.conf')
-os.environ['PGPASSFILE']= str(BASE_DIR / 'mysite' / '.my_pgpass')
+
 
 
 # Quick-start development settings - unsuitable for production
@@ -57,14 +55,14 @@ ROOT_URLCONF = 'mysite.urls'
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
@@ -79,12 +77,14 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'OPTIONS':{
-        'service':'my_service',
-        'passfile':str(BASE_DIR / 'mysite' / '.my_pgpass'),  
-       },
-    },
-}
+        "NAME": "polls_db",          
+        "USER": "admin",
+        "PASSWORD": "admin123",
+        "HOST": "127.0.0.1",
+        "PORT": "5432",  
+       }
+    }
+
 
 
 # Password validation
